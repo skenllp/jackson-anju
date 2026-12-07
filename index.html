@@ -347,6 +347,32 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
 }
 #open.revealing .bg-scrim{opacity:0;}
 
+#open .skip-video{
+  position:absolute;
+  top:calc(18px + env(safe-area-inset-top, 0px));
+  right:18px;
+  z-index:7;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  min-height:36px;
+  padding:0 14px;
+  border:1px solid rgba(255,248,235,.65);
+  border-radius:999px;
+  background:rgba(32,24,16,.42);
+  color:var(--ivory);
+  font-family:var(--font-label);
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+#open.revealing .skip-video,
+#open.opened .skip-video{
+  display:flex;
+}
+
 /* Couple's names, revealed over the final frame of the opening video (HTML/CSS, not baked into the video) */
 #open .opening-names{
   position:absolute;left:0;right:0;z-index:4;
@@ -1215,6 +1241,7 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
     <video class="bg-media" id="openingVideo" playsinline muted preload="auto" poster="assets/opening-poster.jpg" style="display:none;">
       <source src="assets/opening.mp4" type="video/mp4">
     </video>
+    <button class="skip-video" id="skipVideo" type="button" aria-label="Skip opening video">Skip</button>
     <div class="bg-scrim"></div>
     <div class="opening-names" id="openingNames" aria-hidden="true">
       <div class="on-inner">

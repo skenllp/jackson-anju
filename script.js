@@ -11,8 +11,8 @@ const CONFIG = {
   engagementDate: '2027-01-02T11:00:00+05:30',
 
   // "View Location" buttons (Google Maps share links). An empty string hides that button.
-  engagementMapUrl: 'https://maps.app.goo.gl/iK4DD3PoRg2rr6be8?g_st=iw',
-  ceremonyMapUrl: 'https://maps.app.goo.gl/FCjZ2546YYEBXGKD9?g_st=iw'
+  engagementMapUrl: 'https://maps.app.goo.gl/FCjZ2546YYEBXGKD9?g_st=iw',
+  ceremonyMapUrl: 'https://maps.app.goo.gl/iK4DD3PoRg2rr6be8?g_st=iw'
 };
 
 /* ---------- OPENING SEQUENCE TIMING ---------- */
@@ -30,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const openSection   = document.getElementById('open');
   const openBtn       = document.getElementById('openBtn');
   const openingVideo  = document.getElementById('openingVideo');
+  const skipBtn       = document.getElementById('skipVideo');
   const openingNames  = document.getElementById('openingNames');
   const heroVideo     = document.getElementById('heroVideo');
 
@@ -97,6 +98,14 @@ document.addEventListener('DOMContentLoaded', () => {
       showNames();
       setTimeout(finishOpening, OPENING.holdMs);
     };
+
+    skipBtn.addEventListener('click', () => {
+      if (settled) return;
+      settled = true;
+      cancelAnimationFrame(rafId);
+      openingVideo.pause();
+      finishOpening();
+    }, { once: true });
 
     // Watch the playhead and reveal the names during the last namesLeadSeconds of the clip.
     const watch = () => {

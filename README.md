@@ -10,8 +10,7 @@ Static site (plain HTML/CSS/JS, no build step, no dependencies). Deploys as-is o
      then the final frame is held **2 s** before the hero (`OPENING` at the top of `script.js`).
    - Move the names up/down with `--names-y` in the `#open` rule in `index.html` (fraction of the video height;
      `.30` = 30 % down). Aim for the empty area just below the golden cross.
-2. **Set the live address** in the `<head>` of `index.html`: the `og:image` / `twitter:image` URLs currently use
-   `https://jackson-anju.vercel.app/` as a placeholder — change to the real URL, and add `canonical` and `og:url`.
+2. **Live address** is set to `https://jackson-anju.vercel.app/` (canonical, `og:url`, `og:image`, `twitter:image` in the `<head>`). Change all of them together if the domain changes.
 
 ## Where things are
 

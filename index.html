@@ -6,11 +6,11 @@
 <title>Jackson &amp; Anju — Wedding Invitation</title>
 <meta name="description" content="Together with our families, we invite you to celebrate our engagement on 2 January and wedding on 7 January 2027.">
 <meta name="theme-color" content="#49392D">
-<!-- AFTER DEPLOYING: add <link rel="canonical"> and <meta property="og:url"> with the live address,
-     and make sure the og:image / twitter:image URLs below point at the live site. -->
+<link rel="canonical" href="https://jackson-anju.vercel.app/">
 
 <!-- Open Graph / social share preview. The picture is assets/og-image.jpg (1200 x 630). -->
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://jackson-anju.vercel.app/">
 <meta property="og:title" content="Jackson &amp; Anju — Wedding Invitation">
 <meta property="og:description" content="Together with our families, we invite you to celebrate our engagement on 2 January and wedding on 7 January 2027.">
 <meta property="og:image" content="https://jackson-anju.vercel.app/assets/og-image.jpg">
@@ -175,6 +175,19 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
   line-height:1;
 }
 
+/* Keep every displayed person name with capitalized first letters. */
+#open .on-name,
+#hero .hero-name,
+.invite-names,
+.couple-script,
+.couple-card .name,
+.couple-card .rel-names,
+.invite-names-block,
+#savedate .sd-names,
+#thankyou .ty-names{
+  text-transform:capitalize;
+}
+
 .divider{
   width:46px;
   height:1px;
@@ -260,7 +273,7 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
   text-shadow:0 1px 4px rgba(0,0,0,0.9), 0 2px 16px rgba(0,0,0,0.7);
 }
 #open .invite-names{
-  font-family:var(--font-script);
+  font-family:var(--font-display);
   font-size:clamp(44px,13.6vw,62px);
   white-space:nowrap;
   word-spacing:.1em;
@@ -296,10 +309,11 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
   border-radius:50%;
 }
 #open .open-btn .seal-mono{
-  font-family:var(--font-script);
+  font-family:var(--font-display);
   font-size:28px;
   color:var(--gold-soft);
   line-height:1;
+  text-transform:uppercase;
 }
 #open .open-btn .seal-text{
   font-family:var(--font-label);
@@ -348,11 +362,17 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
 }
 #open .opening-names.show .on-inner{opacity:1;transform:none;}
 #open .on-name{
-  font-family:var(--font-script);
+  font-family:var(--font-display);
   font-size:clamp(54px,16.5vw,82px);
   line-height:1.02;
   color:#7B5A2B;
   text-shadow:0 0 24px rgba(255,248,235,0.9), 0 0 6px rgba(255,248,235,0.7);
+}
+.name-initial{
+  font-family:var(--font-display);
+  text-transform:uppercase;
+  font-size:1.08em;
+  display:inline-block;
 }
 #open .on-amp{
   font-family:var(--font-body);
@@ -431,7 +451,7 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
   display:flex;flex-direction:column;align-items:center;gap:0;
 }
 #hero .hero-name{
-  font-family:var(--font-script);
+  font-family:var(--font-display);
   font-size:clamp(54px,16.5vw,72px);
   color:var(--ivory);
   line-height:1.04;
@@ -582,7 +602,7 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
   text-shadow:0 2px 8px rgba(0,0,0,0.7), 0 3px 20px rgba(0,0,0,0.5);
 }
 #couple .couple-script{
-  font-family:var(--font-script);
+  font-family:var(--font-display);
   font-size:clamp(38px,11.5vw,48px);
   line-height:1.15;
   color:var(--gold-soft);
@@ -608,31 +628,34 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
   max-width:340px;
 }
 .couple-card .who{
-  font-family:var(--font-label);
-  font-size:11px;
-  letter-spacing:0.35em;
-  padding-left:0.35em;
-  text-transform:uppercase;
+  font-family:var(--font-body);
+  font-style:italic;
+  font-weight:500;
+  font-size:clamp(20px,5.8vw,23px);
+  letter-spacing:0.06em;
+  padding-left:0.06em;
+  text-transform:none;
   color:var(--gold-soft);
   margin-bottom:2px;
   text-shadow:0 2px 6px rgba(0,0,0,0.9), 0 3px 16px rgba(0,0,0,0.7);
 }
 .couple-card .name{
-  font-family:var(--font-script);
-  font-weight:400;
-  font-size:clamp(50px,15vw,62px);
-  line-height:1.15;
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(38px,11.5vw,46px);
+  line-height:1.2;
   color:var(--ivory);
-  margin:0 auto 6px;
-  letter-spacing:0.01em;
+  margin:2px auto 8px;
+  letter-spacing:0.03em;
   text-shadow:0 2px 10px rgba(0,0,0,0.7), 0 3px 24px rgba(0,0,0,0.5);
 }
 .couple-card .rel{
-  font-family:var(--font-label);
-  font-size:10.5px;
-  letter-spacing:0.3em;
-  padding-left:0.3em;
-  text-transform:uppercase;
+  font-family:var(--font-body);
+  font-style:italic;
+  font-size:clamp(16px,4.6vw,18px);
+  letter-spacing:0.04em;
+  padding-left:0.04em;
+  text-transform:none;
   color:var(--champagne);
   margin:12px 0 4px;
   text-shadow:0 1px 6px rgba(0,0,0,0.9), 0 2px 14px rgba(0,0,0,0.7);
@@ -715,7 +738,7 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
 }
 .invite-copy.em{font-style:italic;color:var(--champagne);}
 .invite-names-block{
-  font-family:var(--font-script);
+  font-family:var(--font-display);
   font-weight:400;
   font-size:clamp(46px,14vw,58px);
   line-height:1.2;
@@ -800,7 +823,7 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
 #savedate .sd-names{
   margin-top:34px;
   word-spacing:.12em;
-  font-family:var(--font-script);
+  font-family:var(--font-display);
   font-weight:400;
   font-size:clamp(46px,14vw,58px);
   line-height:1.1;
@@ -1009,18 +1032,19 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
   border:1px solid var(--gold);
   display:flex;align-items:center;justify-content:center;
   position:relative;
-  font-family:var(--font-script);
+  font-family:var(--font-display);
   font-size:25px;line-height:1;
   color:var(--gold-soft);
   padding-top:5px;letter-spacing:-.02em;
   margin:0 auto 10px;
+  text-transform:uppercase;
 }
 #thankyou .ty-mono::before{
   content:'';position:absolute;inset:4px;border-radius:50%;border:1px solid rgba(197,164,109,0.4);
 }
 #thankyou .ty-names{
   word-spacing:.12em;
-  font-family:var(--font-script);
+  font-family:var(--font-display);
   font-size:clamp(46px,14vw,58px);
   line-height:1.15;
   color:var(--ivory);
@@ -1190,17 +1214,17 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
     <div class="bg-scrim"></div>
     <div class="opening-names" id="openingNames" aria-hidden="true">
       <div class="on-inner">
-        <span class="on-name">Jackson</span>
+        <span class="on-name"><span class="name-initial">J</span>ackson</span>
         <span class="on-amp">&amp;</span>
-        <span class="on-name">Anju</span>
+        <span class="on-name"><span class="name-initial">A</span>nju</span>
       </div>
     </div>
     <div class="open-content">
       <div class="invite-line1">Together with our families</div>
-      <div class="invite-names">Jackson &amp; Anju</div>
+      <div class="invite-names"><span class="name-initial">J</span>ackson &amp; <span class="name-initial">A</span>nju</div>
       <div class="invite-line2">Invite you to celebrate our wedding</div>
       <button class="open-btn" id="openBtn" aria-label="Open Invitation">
-        <span class="seal-mono">J &amp; A</span>
+        <span class="seal-mono"><span class="name-initial">J</span> &amp; <span class="name-initial">A</span></span>
         <span class="seal-text">Open</span>
       </button>
       <div class="open-hint">Open Invitation</div>
@@ -1219,9 +1243,9 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
     <div class="hero-content">
       <div class="hero-eyebrow">Together with our families</div>
       <div class="hero-names" role="heading" aria-level="1" aria-label="Jackson and Anju">
-        <div class="hero-name">Jackson</div>
+        <div class="hero-name"><span class="name-initial">J</span>ackson</div>
         <div class="hero-amp">&amp;</div>
-        <div class="hero-name">Anju</div>
+        <div class="hero-name"><span class="name-initial">A</span>nju</div>
       </div>
       <div class="hero-sub">We are getting married</div>
       <div class="hero-date">07 January 2027</div>
@@ -1247,7 +1271,7 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
       <div class="couple-head reveal" style="--i:0">
         <div class="eyebrow">The Couple</div>
         <h2>Together Forever</h2>
-        <div class="couple-script">Jackson &amp; Anju</div>
+        <div class="couple-script"><span class="name-initial">J</span>ackson &amp; <span class="name-initial">A</span>nju</div>
         <p class="couple-bless">With the blessings of God and our beloved families, we invite you to join us as we begin our beautiful journey together.</p>
       </div>
 
@@ -1255,7 +1279,7 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
 
       <div class="couple-card reveal" style="--i:2">
         <div class="who">The Groom</div>
-        <div class="name">Jackson</div>
+        <div class="name"><span class="name-initial">J</span>ackson</div>
         <div class="rel">Son of</div>
         <div class="rel-names">Tom Xavier &amp; Jessy Tom</div>
         <div class="rel">Siblings</div>
@@ -1267,7 +1291,7 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
 
       <div class="couple-card reveal" style="--i:4">
         <div class="who">The Bride</div>
-        <div class="name">Anju</div>
+        <div class="name"><span class="name-initial">A</span>nju</div>
         <div class="rel">Daughter of</div>
         <div class="rel-names">Monichan MC &amp; Ancy Monichan</div>
         <div class="rel">Sibling</div>
@@ -1290,7 +1314,7 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
       <div class="verse-ref reveal" style="--i:2">Matthew 19:6</div>
       <svg class="floral-sep reveal" style="--i:3" aria-hidden="true"><use href="#floral"/></svg>
       <p class="invite-copy em reveal" style="--i:4">Together with their families,</p>
-      <div class="invite-names-block reveal" style="--i:5">Jackson <span class="amp">&amp;</span> Anju</div>
+      <div class="invite-names-block reveal" style="--i:5"><span class="name-initial">J</span>ackson <span class="amp">&amp;</span> <span class="name-initial">A</span>nju</div>
       <p class="invite-copy reveal" style="--i:6">joyfully invite you to celebrate<br>the beginning of their married life.</p>
     </div>
   </section>
@@ -1323,7 +1347,7 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
         <div class="sd-time">10:30 AM</div>
       </div>
 
-      <div class="sd-names reveal" style="--i:4">Jackson &amp; Anju</div>
+      <div class="sd-names reveal" style="--i:4"><span class="name-initial">J</span>ackson &amp; <span class="name-initial">A</span>nju</div>
     </div>
   </section>
 
@@ -1446,8 +1470,8 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
       <p class="ty-body reveal" style="--i:2">Your presence, prayers and blessings will make our special day even more beautiful.</p>
       <p class="ty-body reveal" style="--i:3">We look forward to celebrating with you.</p>
       <svg class="floral-sep ty-orn reveal" style="--i:4" aria-hidden="true"><use href="#floral"/></svg>
-      <div class="ty-mono reveal" style="--i:5" aria-hidden="true">J &amp; A</div>
-      <div class="ty-names reveal" style="--i:6">Jackson &amp; Anju</div>
+      <div class="ty-mono reveal" style="--i:5" aria-hidden="true"><span class="name-initial">J</span> &amp; <span class="name-initial">A</span></div>
+      <div class="ty-names reveal" style="--i:6"><span class="name-initial">J</span>ackson &amp; <span class="name-initial">A</span>nju</div>
       <div class="ty-date reveal" style="--i:7">07.01.2027</div>
     </div>
   </section>

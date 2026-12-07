@@ -12,7 +12,8 @@ const CONFIG = {
 
   // "View Location" buttons (Google Maps share links). An empty string hides that button.
   engagementMapUrl: 'https://maps.app.goo.gl/FCjZ2546YYEBXGKD9?g_st=iw',
-  ceremonyMapUrl: 'https://maps.app.goo.gl/iK4DD3PoRg2rr6be8?g_st=iw'
+  ceremonyMapUrl: 'https://maps.app.goo.gl/iK4DD3PoRg2rr6be8?g_st=iw',
+  jacksonAddressMapUrl: 'https://maps.app.goo.gl/rEw7ou9k5zjGdpje8?g_st=iw'
 };
 
 /* ---------- OPENING SEQUENCE TIMING ---------- */
@@ -206,6 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   bindMapLink('engagementMapLink', CONFIG.engagementMapUrl);
   bindMapLink('ceremonyMapLink', CONFIG.ceremonyMapUrl);
+  bindMapLink('jacksonAddressMapLink', CONFIG.jacksonAddressMapUrl);
 
   /* ---------- BACKGROUND MUSIC ---------- */
   const bgMusic     = document.getElementById('bgMusic');
